@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODIO — Sistema Operativo Aziendale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0A1628;
+            --charcoal: #1A1F2E;
+            --slate: #2C3546;
+            --gold: #C9A962;
+            --gold-light: #D4B875;
+            --white: #FFFFFF;
+            --off-white: #F8F7F4;
+            --gray-light: #E8E6E1;
+            --gray-medium: #A39D93;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--charcoal);
+            background: var(--off-white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 500;
+            line-height: 1.2;
+            color: var(--navy);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            font-weight: 600;
+        }
+
+        h4 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .container-wide {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(201, 169, 98, 0.2);
+        }
+
+        nav .container-wide {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--off-white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.6rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            border-radius: 2px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--charcoal) 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(201, 169, 98, 0.03) 100%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            color: var(--white);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-light);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--navy);
+            border: 1px solid var(--gold);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            border-color: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 98, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .section-title {
+            margin-bottom: 3rem;
+            max-width: 800px;
+        }
+
+        .section-intro {
+            font-size: 1.125rem;
+            color: var(--slate);
+            max-width: 750px;
+            margin-bottom: 4rem;
+            line-height: 1.8;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background: var(--white);
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .problem-card {
+            padding: 2.5rem 2rem;
+            background: var(--off-white);
+            border-left: 3px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateX(8px);
+            border-left-width: 5px;
+        }
+
+        .problem-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+
+        .problem-card p {
+            color: var(--slate);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Solution Section */
+        .solution-section {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .solution-section h2,
+        .solution-section h3 {
+            color: var(--white);
+        }
+
+        .solution-section .section-intro {
+            color: var(--gray-light);
+        }
+
+        .solution-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+            margin-top: 4rem;
+        }
+
+        .solution-text {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--gray-light);
+        }
+
+        .solution-text strong {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .results-list {
+            list-style: none;
+            padding: 2rem;
+            background: rgba(201, 169, 98, 0.08);
+            border: 1px solid rgba(201, 169, 98, 0.2);
+        }
+
+        .results-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.05rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .results-list li:last-child {
+            border-bottom: none;
+        }
+
+        .results-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .service-card {
+            padding: 3rem 2.5rem;
+            background: var(--white);
+            border: 1px solid var(--gray-light);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(10, 22, 40, 0.15);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+
+        .service-card p {
+            color: var(--slate);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            margin-top: 1.5rem;
+            letter-spacing: 0.02em;
+            transition: gap 0.3s ease;
+        }
+
+        .service-link:hover {
+            gap: 1rem;
+        }
+
+        /* Why Now Section */
+        .why-now-section {
+            background: linear-gradient(to bottom, var(--off-white) 0%, var(--white) 100%);
+        }
+
+        .reasons-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .reason-block {
+            padding: 2.5rem 2rem;
+            background: var(--white);
+            border: 1px solid var(--gray-light);
+            position: relative;
+        }
+
+        .reason-number {
+            position: absolute;
+            top: -1rem;
+            left: 2rem;
+            width: 3rem;
+            height: 3rem;
+            background: var(--gold);
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .reason-block h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .reason-block p {
+            color: var(--slate);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--charcoal);
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 0;
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.125rem;
+            color: var(--gray-light);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .cta-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 3rem auto;
+            text-align: left;
+        }
+
+        .cta-benefit {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 2px solid var(--gold);
+        }
+
+        .cta-benefit strong {
+            color: var(--gold);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .cta-benefit span {
+            color: var(--gray-light);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: var(--gray-light);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--gray-medium);
+        }
+
+        .footer-section h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--gray-medium);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--gray-medium);
+        }
+
+        /* Mobile Menu Hamburger */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+
+        .mobile-menu-toggle span {
+            width: 28px;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .mobile-menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(7px, 7px);
+        }
+
+        .mobile-menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .solution-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .reasons-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Mobile Navigation */
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            nav .container-wide {
+                position: relative;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background: var(--navy);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 5rem 2rem 2rem;
+                gap: 0;
+                transition: left 0.3s ease;
+                box-shadow: 2px 0 20px rgba(0, 0, 0, 0.3);
+                overflow-y: auto;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                width: 100%;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 1.25rem 0;
+                font-size: 1rem;
+                width: 100%;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .nav-cta {
+                margin-top: 1rem;
+                border: 1px solid var(--gold);
+                padding: 1rem;
+                text-align: center;
+            }
+
+            /* Mobile overlay */
+            .mobile-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.7);
+                z-index: 999;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+
+            .mobile-overlay.active {
+                display: block;
+                opacity: 1;
+            }
+
+            /* Spacing adjustments */
+            .container,
+            .container-wide {
+                padding: 0 1.25rem;
+            }
+
+            /* Hero Section */
+            .hero {
+                min-height: auto;
+                padding: 140px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.25rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.05rem;
+                margin-bottom: 2rem;
+            }
+
+            /* Section spacing */
+            section {
+                padding: 4rem 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .section-intro {
+                font-size: 1rem;
+                margin-bottom: 2.5rem;
+            }
+
+            /* Problem cards */
+            .problems-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin-top: 2.5rem;
+            }
+
+            .problem-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .problem-card h4 {
+                font-size: 1.15rem;
+            }
+
+            /* Solution section */
+            .solution-content {
+                gap: 2.5rem;
+                margin-top: 2.5rem;
+            }
+
+            .solution-text {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .results-list {
+                padding: 1.5rem;
+            }
+
+            .results-list li {
+                font-size: 0.95rem;
+                padding: 0.875rem 0;
+            }
+
+            /* Services grid */
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin-top: 2.5rem;
+            }
+
+            .service-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .service-card h3 {
+                font-size: 1.5rem;
+            }
+
+            /* Why now section */
+            .reasons-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                margin-top: 2.5rem;
+            }
+
+            .reason-block {
+                padding: 2rem 1.5rem;
+            }
+
+            .reason-number {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1.25rem;
+                left: 1.5rem;
+            }
+
+            .reason-block h4 {
+                font-size: 1.15rem;
+                margin-top: 1rem;
+            }
+
+            /* CTA section */
+            .cta-section {
+                padding: 4rem 0;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+
+            .cta-section p {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .cta-benefits {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+                margin: 2rem auto;
+            }
+
+            .cta-benefit {
+                padding: 1.25rem;
+            }
+
+            /* CTA buttons */
+            .cta-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn {
+                text-align: center;
+                width: 100%;
+                padding: 1.125rem 2rem;
+                font-size: 0.95rem;
+            }
+
+            /* Footer */
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .footer-brand h3 {
+                font-size: 1.5rem;
+            }
+
+            .footer-brand p {
+                font-size: 0.875rem;
+            }
+
+            .footer-section h4 {
+                font-size: 0.95rem;
+            }
+
+            .footer-section ul li a {
+                font-size: 0.875rem;
+            }
+
+            .footer-bottom {
+                font-size: 0.8rem;
+                padding-top: 1.5rem;
+            }
+        }
+
+        /* Small phones */
+        @media (max-width: 375px) {
+            .hero h1 {
+                font-size: 1.875rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .service-card h3,
+            .problem-card h4,
+            .reason-block h4 {
+                font-size: 1.125rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .fade-in-delay-1 { animation-delay: 0.1s; }
+        .fade-in-delay-2 { animation-delay: 0.2s; }
+        .fade-in-delay-3 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container-wide">
+            <a href="#home" class="logo">MODIO</a>
+            <button class="mobile-menu-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#problema">Il Problema</a></li>
+                <li><a href="#soluzione">La Soluzione</a></li>
+                <li><a href="#servizi">Servizi</a></li>
+                <li><a href="#perche-ora">Perché Ora</a></li>
+                <li><a href="#contatti" class="nav-cta">Richiedi Diagnosi</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Il Sistema Operativo che la vostra azienda non ha mai avuto.</h1>
+                <p class="hero-subtitle">
+                    MODIO trasforma il know-how implicito della vostra organizzazione in procedure operative documentate, scalabili e verificabili. Attraverso l'implementazione strategica di CrediaOps, costruiamo l'infrastruttura operativa che serve per crescere, vendere o passare il testimone.
+                </p>
+                <div class="cta-group">
+                    <a href="#contatti" class="btn btn-primary">Richiedi una Sessione di Diagnosi Operativa</a>
+                    <a href="#soluzione" class="btn btn-secondary">Scopri il Metodo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section" id="problema">
+        <div class="container">
+            <span class="section-label">Il Gap Strutturale</span>
+            <h2 class="section-title">Perché le PMI italiane valgono meno di quanto potrebbero.</h2>
+            <p class="section-intro">
+                La maggior parte delle aziende italiane tra 1 e 50 milioni di euro di fatturato opera senza un vero sistema procedurale. Il risultato è prevedibile e costoso.
+            </p>
+            
+            <div class="problems-grid">
+                <div class="problem-card fade-in">
+                    <h4>Dipendenza critica da persone chiave</h4>
+                    <p>Se il vostro responsabile produzione, commerciale o amministrativo si dimette domani, quanto tempo serve per ripristinare l'operatività? Questa vulnerabilità erode valore e aumenta il rischio percepito.</p>
+                </div>
+                
+                <div class="problem-card fade-in fade-in-delay-1">
+                    <h4>Onboarding inefficiente</h4>
+                    <p>Ogni nuovo assunto richiede mesi per diventare produttivo, con costi nascosti in errori, rilavorazioni e sovraccarico dei senior che devono "fare da tutor" sottraendo ore alla produttività effettiva.</p>
+                </div>
+                
+                <div class="problem-card fade-in fade-in-delay-2">
+                    <h4>Impossibilità di scalare</h4>
+                    <p>Ogni tentativo di crescita porta caos operativo, erosione dei margini e perdita di qualità percepita dal cliente. Il problema non è la domanda, è l'assenza di infrastruttura operativa scalabile.</p>
+                </div>
+                
+                <div class="problem-card fade-in fade-in-delay-3">
+                    <h4>Valutazione penalizzata in caso di exit</h4>
+                    <p>Gli acquirenti istituzionali applicano sconti significativi ad aziende senza documentazione procedurale, percependole come "key-man risk". Questo gap può costare il 10-20% della valutazione.</p>
+                </div>
+                
+                <div class="problem-card fade-in">
+                    <h4>Assenza di continuità generazionale</h4>
+                    <p>Il passaggio tra generazioni si trasforma in un traumatico trasferimento implicito di conoscenze, spesso incompleto e destabilizzante per l'intera organizzazione.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution-section" id="soluzione">
+        <div class="container">
+            <span class="section-label">La Nostra Risposta</span>
+            <h2 class="section-title">Un Sistema Operativo Aziendale. Costruito su misura. Implementato con metodo.</h2>
+            
+            <div class="solution-content">
+                <div>
+                    <p class="solution-text">
+                        <strong>MODIO non vende software.</strong> Progetta e implementa sistemi operativi aziendali utilizzando CrediaOps come piattaforma tecnologica abilitante.
+                    </p>
+                    <p class="solution-text">
+                        Il nostro intervento trasforma la conoscenza tacita — quella che risiede nelle menti delle persone chiave — in procedure operative strutturate, accessibili e aggiornabili. Non si tratta di "manuali" statici, ma di un sistema vivo che guida l'esecuzione quotidiana, forma i nuovi ingressi e garantisce standard ripetibili.
+                    </p>
+                    <p class="solution-text">
+                        <strong>MODIO è il partner che trasforma intenzioni in infrastruttura.</strong> Lavoriamo con imprenditori, family office e advisor M&A che comprendono la differenza tra documentare e strutturare.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 style="margin-bottom: 1.5rem; font-size: 1.75rem;">Il risultato concreto</h3>
+                    <ul class="results-list">
+                        <li>Processi critici documentati e operativi dentro CrediaOps</li>
+                        <li>Team formato e autonomo nell'utilizzo del sistema</li>
+                        <li>Riduzione misurabile del rischio operativo</li>
+                        <li>Incremento della valutazione aziendale in ottica di transazione</li>
+                        <li>Capacità di scalare senza perdere controllo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="servizi">
+        <div class="container">
+            <span class="section-label">I Nostri Ambiti di Intervento</span>
+            <h2 class="section-title">Otto leve. Un unico framework operativo.</h2>
+            <p class="section-intro">
+                Ogni intervento è calibrato su bisogni specifici, ma tutti condividono lo stesso rigore metodologico e lo stesso obiettivo: ridurre il rischio, aumentare il valore, garantire continuità.
+            </p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Exit Readiness</h3>
+                    <p>Preparare un'azienda alla vendita significa documentare processi, eliminare dipendenze critiche e dimostrare la replicabilità del modello. Lavoriamo con imprenditori e advisor per massimizzare la valutazione riducendo il percepito rischio operativo.</p>
+                    <a href="#exit" class="service-link">Scopri di più →</a>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Onboarding & Academy</h3>
+                    <p>Ridurre il time-to-productivity dei nuovi assunti dal 50% al 70% attraverso percorsi strutturati dentro CrediaOps. Ogni ruolo ha un playbook chiaro: cosa fare, come farlo, quali standard rispettare.</p>
+                    <a href="#onboarding" class="service-link">Scopri di più →</a>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Scaling Operations</h3>
+                    <p>Crescere senza perdere margini richiede standardizzazione rigorosa. Costruiamo l'infrastruttura procedurale che permette di replicare l'eccellenza operativa anche quando i volumi raddoppiano.</p>
+                    <a href="#scaling" class="service-link">Scopri di più →</a>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Business Continuity</h3>
+                    <p>Proteggere l'azienda dalla partenza improvvisa di una figura chiave. Estraiamo, documentiamo e sistematizziamo il know-how critico prima che sia troppo tardi.</p>
+                    <a href="#continuity" class="service-link">Scopri di più →</a>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Quality & Standardization</h3>
+                    <p>Zero variabilità nei processi critici. Zero errori evitabili. Standard operativi che garantiscono coerenza percepita dal cliente, indipendentemente da chi esegue.</p>
+                    <a href="#quality" class="service-link">Scopri di più →</a>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Compliance & Certificazioni</h3>
+                    <p>Documentazione procedurale reale per ISO, certificazioni di settore e audit interni. Non simulazioni per l'auditor, ma procedure realmente utilizzate dall'organizzazione.</p>
+                    <a href="#compliance" class="service-link">Scopri di più →</a>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Passaggio Generazionale</h3>
+                    <p>Trasferire governance e know-how operativo tra generazioni in modo strutturato, riducendo il trauma organizzativo e preservando valore.</p>
+                    <a href="#generazionale" class="service-link">Scopri di più →</a>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Lifestyle Business</h3>
+                    <p>Liberare l'imprenditore dalla dipendenza operativa quotidiana. Costruire un'organizzazione che funziona anche quando non siete presenti, senza perdere controllo strategico.</p>
+                    <a href="#lifestyle" class="service-link">Scopri di più →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Now Section -->
+    <section class="why-now-section" id="perche-ora">
+        <div class="container">
+            <span class="section-label">Il Momento Giusto</span>
+            <h2 class="section-title">Il contesto richiede struttura. Non improvvisazione.</h2>
+            <p class="section-intro">
+                Tre dinamiche stanno cambiando le regole per le PMI italiane. Chi si adatta ora mantiene il controllo del proprio destino. Chi aspetta, perde opzioni.
+            </p>
+            
+            <div class="reasons-container">
+                <div class="reason-block">
+                    <div class="reason-number">01</div>
+                    <h4>Pressione sui margini e scarsità di talento</h4>
+                    <p>Il costo del lavoro cresce, la disponibilità di profili qualificati diminuisce. Non potete più permettervi mesi di onboarding inefficiente o turnover nelle posizioni chiave. La strutturazione operativa non è più un lusso, è una necessità competitiva.</p>
+                </div>
+                
+                <div class="reason-block">
+                    <div class="reason-number">02</div>
+                    <h4>Consolidamento e transazioni</h4>
+                    <p>Il mercato M&A per le PMI italiane è attivo. Ma gli acquirenti istituzionali — fondi, corporate, family office — valutano con criteri diversi. Le aziende senza procedure documentate subiscono discount significativi o vengono escluse del tutto.</p>
+                </div>
+                
+                <div class="reason-block">
+                    <div class="reason-number">03</div>
+                    <h4>Ricambio generazionale</h4>
+                    <p>Nei prossimi dieci anni, migliaia di imprenditori italiani dovranno affrontare il passaggio generazionale. Chi lo fa senza strutturare prima l'operatività rischia discontinuità, conflitti interni e distruzione di valore accumulato in decenni.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="cta-section" id="contatti">
+        <div class="container">
+            <h2>Iniziate con una Sessione di Diagnosi Operativa.</h2>
+            <p>
+                Non vendiamo telefonate commerciali. Offriamo un colloquio strutturato di 45 minuti con uno dei nostri consulenti senior per analizzare i vostri gap operativi e definire priorità di intervento.
+            </p>
+            
+            <div class="cta-benefits">
+                <div class="cta-benefit">
+                    <strong>Analisi preliminare</strong>
+                    <span>Identificazione dei gap operativi e delle vulnerabilità critiche nella vostra organizzazione</span>
+                </div>
+                <div class="cta-benefit">
+                    <strong>Valutazione di priorità</strong>
+                    <span>Non tutto deve essere documentato. Focalizziamo su ciò che impatta valore e riduce rischio</span>
+                </div>
+                <div class="cta-benefit">
+                    <strong>Roadmap e investimento</strong>
+                    <span>Piano indicativo di intervento con tempistiche e stima dell'investimento necessario</span>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <a href="/cdn-cgi/l/email-protection#a1c2cecfd5c0d5d5c8e1cccec5c8ce8fc8d5" class="btn btn-primary">Richiedi la tua Sessione di Diagnosi</a>
+            </div>
+            
+            <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--gray-medium);">
+                Lavoriamo esclusivamente con aziende sopra il milione di euro di fatturato.<br>
+                Se la strutturazione operativa è una priorità strategica, parliamone.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>MODIO</h3>
+                    <p>Boutique di consulenza operativa specializzata nella strutturazione procedurale di PMI italiane attraverso l'implementazione strategica di CrediaOps.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Servizi</h4>
+                    <ul>
+                        <li><a href="#exit">Exit Readiness</a></li>
+                        <li><a href="#onboarding">Onboarding & Academy</a></li>
+                        <li><a href="#scaling">Scaling Operations</a></li>
+                        <li><a href="#continuity">Business Continuity</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Azienda</h4>
+                    <ul>
+                        <li><a href="#chi-siamo">Chi Siamo</a></li>
+                        <li><a href="#metodo">Metodo di Lavoro</a></li>
+                        <li><a href="#settori">Settori</a></li>
+                        <li><a href="#risorse">Risorse</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contatti</h4>
+                    <ul>
+                        <li><a href="/cdn-cgi/l/email-protection#e1828e8f9580959588a18c8e85888ecf8895"><span class="__cf_email__" data-cfemail="b5d6dadbc1d4c1c1dcf5d8dad1dcda9bdcc1">[email&#160;protected]</span></a></li>
+                        <li><a href="/cdn-cgi/l/email-protection#bcd5d2dad3fcd1d3d8d5d392d5c8"><span class="__cf_email__" data-cfemail="aec7c0c8c1eec3c1cac7c180c7da">[email&#160;protected]</span></a></li>
+                        <li>Milano, Italia</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 MODIO. Tutti i diritti riservati. | Privacy Policy | Termini di Servizio</p>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const mobileOverlay = document.querySelector('.mobile-overlay');
+        const navLinksItems = document.querySelectorAll('.nav-links a');
+
+        function toggleMobileMenu() {
+            mobileMenuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+            mobileOverlay.classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        }
+
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', toggleMobileMenu);
+        }
+
+        if (mobileOverlay) {
+            mobileOverlay.addEventListener('click', toggleMobileMenu);
+        }
+
+        // Close mobile menu when clicking a link
+        navLinksItems.forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add active state to navigation on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollY = window.pageYOffset;
+
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute('id');
+                const navLink = document.querySelector(`.nav-links a[href="#${sectionId}"]`);
+
+                if (scrollY > sectionTo
